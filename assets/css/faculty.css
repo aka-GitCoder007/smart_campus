@@ -1,0 +1,127 @@
+/* ==========================================================================
+   FACULTY PRODUCTIVITY WORKSPACE (PHASE 04)
+   Supports Campus Daylight (Light) and Campus Midnight (Dark)
+   ========================================================================== */
+
+/* Productivity Welcome Header */
+.dc-faculty-hero {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary-indigo);
+  border-radius: var(--radius-card);
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  box-shadow: var(--shadow-xs);
+}
+
+.dc-faculty-hero-svg {
+  width: 170px;
+  flex-shrink: 0;
+}
+
+/* Productivity Stepper Strip (Attendance & Marks Workflows) */
+.dc-step-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.dc-step-pill {
+  padding: var(--space-3) var(--space-4);
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.dc-step-pill.is-active {
+  border-color: var(--color-primary-indigo);
+  background: var(--unread-tint);
+}
+
+.dc-step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--color-soft-lavender-50);
+  color: var(--color-primary-text-accessible);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dc-step-pill.is-active .dc-step-num {
+  background: var(--color-primary);
+  color: #FFFFFF;
+}
+
+/* Touch-Friendly Present / Absent Radio-Style Buttons */
+.dc-att-toggle-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dc-att-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-subtle);
+  color: var(--color-text-secondary);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+
+.dc-att-btn:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+
+.dc-att-btn.is-present {
+  background: var(--color-success-bg);
+  border-color: var(--color-success);
+  color: var(--color-success-dark);
+}
+
+.dc-att-btn.is-absent {
+  background: var(--color-error-bg);
+  border-color: var(--color-error);
+  color: var(--color-error-dark);
+}
+
+/* Keyboard-Friendly Marks Numeric Input */
+.dc-marks-input {
+  width: 110px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Responsive Mobile Attendance Cards (< 640px fallback enhancement) */
+@media (max-width: 767.98px) {
+  .dc-faculty-hero {
+    padding: var(--space-4);
+  }
+
+  .dc-faculty-hero-svg {
+    display: none;
+  }
+
+  .dc-step-strip {
+    grid-template-columns: 1fr;
+  }
+}

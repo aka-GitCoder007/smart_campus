@@ -1,0 +1,193 @@
+/* ==========================================================================
+   DIGITAL CAMPUS DESIGN SYSTEM — ANIMATION SYSTEM
+   Durations: 150ms - 300ms | Respects prefers-reduced-motion
+   ========================================================================== */
+
+@keyframes dc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dc-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dc-modal-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes dc-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dc-toast-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes dc-toast-slide-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@keyframes dc-drawer-right-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes dc-drawer-left-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes dc-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes dc-float-subtle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes dc-pulse-soft {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.9;
+  }
+}
+
+/* Applied utility animation classes */
+.anim-page-enter {
+  animation: dc-page-enter var(--duration-base) var(--ease-standard) both;
+}
+
+.anim-modal-enter {
+  animation: dc-modal-enter var(--duration-base) var(--ease-standard) both;
+}
+
+.anim-backdrop-enter {
+  animation: dc-fade-in var(--duration-fast) var(--ease-standard) both;
+}
+
+.anim-toast-in {
+  animation: dc-toast-slide-in var(--duration-base) var(--ease-standard) both;
+}
+
+.anim-toast-out {
+  animation: dc-toast-slide-out var(--duration-fast) var(--ease-standard) forwards;
+}
+
+.anim-drawer-right {
+  animation: dc-drawer-right-in var(--duration-slow) var(--ease-standard) both;
+}
+
+.anim-drawer-left {
+  animation: dc-drawer-left-in var(--duration-slow) var(--ease-standard) both;
+}
+
+.anim-float {
+  animation: dc-float-subtle 6s ease-in-out infinite;
+}
+
+.anim-feedback-pop {
+  animation: dc-pulse-soft 280ms var(--ease-standard);
+}
+
+/* Card hover elevation (explicit opt-in so large tables/static panels stay calm) */
+.dc-card-interactive {
+  transition: transform var(--duration-fast) var(--ease-standard),
+              box-shadow var(--duration-fast) var(--ease-standard),
+              border-color var(--duration-fast) var(--ease-standard);
+}
+
+.dc-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-strong);
+}
+
+/* Skeleton shimmer */
+.dc-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-base) 25%,
+    var(--skeleton-highlight) 50%,
+    var(--skeleton-base) 75%
+  );
+  background-size: 200% 100%;
+  animation: dc-shimmer 1.4s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* Respect user reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.a11y-reduced-motion *,
+.a11y-reduced-motion *::before,
+.a11y-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

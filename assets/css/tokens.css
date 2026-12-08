@@ -1,0 +1,203 @@
+/* ==========================================================================
+   DIGITAL CAMPUS & CAMPUS ECLIPSE DESIGN SYSTEM — TOKENS
+   Smart Campus Management and Student Support System
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Campus Daylight Semantic Tokens */
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #FFFFFF;
+  --color-surface-subtle: #F8FAFC;
+  --color-surface-muted: #F1F5F9;
+  --color-sidebar-bg: #0F172A;
+  --color-topbar-bg: rgba(255, 255, 255, 0.94);
+
+  --color-primary: #4F46E5;
+  --color-primary-hover: #4338CA;
+  --color-accent: #8B5CF6;
+  --color-primary-soft: #E0E7FF;
+  --color-soft-lavender-50: #EEF2FF;
+  --color-primary-text-accessible: #4338CA;
+
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #64748B;
+  --color-text-muted: #475569;
+  --color-border: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+
+  --color-success: #16A34A;
+  --color-success-dark: #15803D;
+  --color-success-bg: #DCFCE7;
+  --color-warning: #D97706;
+  --color-warning-dark: #B45309;
+  --color-warning-bg: #FEF3C7;
+  --color-error: #DC2626;
+  --color-error-dark: #B91C1C;
+  --color-error-bg: #FEE2E2;
+  --color-info: #2563EB;
+  --color-info-bg: #DBEAFE;
+
+  /* Legacy Alias Tokens (Preserves Phase 01-03 stylesheets cleanly) */
+  --color-deep-slate: #0F172A;
+  --color-slate-800: #1E293B;
+  --color-slate-700: #334155;
+  --color-primary-indigo: #6366F1;
+  --color-accent-violet: var(--color-accent);
+  --color-soft-lavender: var(--color-primary-soft);
+  --color-main-bg: var(--color-background);
+  --color-primary-btn: var(--color-primary);
+  --color-primary-btn-hover: var(--color-primary-hover);
+  --color-card-bg: var(--color-surface);
+
+  /* Brand Gradients */
+  --gradient-brand: linear-gradient(135deg, #4F46E5, #8B5CF6);
+  --gradient-brand-soft: linear-gradient(135deg, #EEF2FF, #F5F3FF);
+  --gradient-slate-subtle: linear-gradient(180deg, #0F172A 0%, #162036 100%);
+
+  /* Typography Families */
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Typography Scale */
+  --fs-display: 2.25rem;
+  --fs-page-title: 1.75rem;
+  --fs-section-title: 1.25rem;
+  --fs-card-title: 1rem;
+  --fs-body: 0.875rem;
+  --fs-caption: 0.75rem;
+
+  /* Line Heights */
+  --lh-tight: 1.25;
+  --lh-snug: 1.375;
+  --lh-normal: 1.5;
+
+  /* Spacing System (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Radii */
+  --radius-card: 16px;
+  --radius-btn: 10px;
+  --radius-input: 10px;
+  --radius-modal: 20px;
+  --radius-pill: 9999px;
+  --radius-sm: 6px;
+
+  /* Layout Dimensions */
+  --sidebar-width: 248px;
+  --sidebar-collapsed-width: 76px;
+  --topbar-height: 72px;
+  --mobile-bottom-nav-height: 64px;
+
+  /* Shadows & Borders */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 12px 28px -6px rgba(15, 23, 42, 0.12), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+  --shadow-focus: 0 0 0 3px rgba(99, 102, 241, 0.25);
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 300ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Z-index Scale */
+  --z-sidebar: 1020;
+  --z-topbar: 1010;
+  --z-bottom-nav: 1015;
+  --z-dropdown: 1030;
+  --z-drawer-backdrop: 1040;
+  --z-drawer: 1045;
+  --z-modal-backdrop: 1050;
+  --z-modal: 1055;
+  --z-toast: 1080;
+
+  /* Skeleton Shimmer */
+  --skeleton-base: #EEF2F6;
+  --skeleton-highlight: #F8FAFC;
+  --unread-tint: #F5F7FF;
+  --pinned-tint: linear-gradient(180deg, #FAFBFD 0%, #FFFFFF 100%);
+}
+
+/* ==========================================================================
+   CAMPUS MIDNIGHT — DARK MODE TOKENS
+   ========================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-background: #0B1120;
+  --color-surface: #151E30;
+  --color-surface-elevated: #1C2940;
+  --color-surface-subtle: #11192A;
+  --color-surface-muted: #1E293B;
+  --color-sidebar-bg: #080D19;
+  --color-topbar-bg: rgba(15, 23, 42, 0.92);
+
+  --color-primary: #4F46E5;
+  --color-primary-hover: #6366F1;
+  --color-primary-indigo: #818CF8;
+  --color-accent: #A78BFA;
+  --color-primary-soft: #1E1B4B;
+  --color-soft-lavender-50: rgba(129, 140, 248, 0.16);
+  --color-primary-text-accessible: #A5B4FC;
+
+  --color-text-primary: #F1F5F9;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #CBD5E1;
+  --color-border: #263349;
+  --color-border-strong: #364766;
+
+  --color-success: #4ADE80;
+  --color-success-dark: #4ADE80;
+  --color-success-bg: rgba(74, 222, 128, 0.14);
+  --color-warning: #FBBF24;
+  --color-warning-dark: #FBBF24;
+  --color-warning-bg: rgba(251, 191, 36, 0.14);
+  --color-error: #F87171;
+  --color-error-dark: #F87171;
+  --color-error-bg: rgba(248, 113, 113, 0.14);
+  --color-info: #60A5FA;
+  --color-info-bg: rgba(96, 165, 250, 0.16);
+
+  --gradient-brand: linear-gradient(135deg, #4F46E5, #7C3AED);
+  --gradient-brand-soft: linear-gradient(135deg, rgba(79, 70, 229, 0.2), rgba(167, 139, 250, 0.14));
+  --gradient-slate-subtle: linear-gradient(180deg, #080D19 0%, #0D1528 100%);
+
+  --shadow-xs: 0 1px 2px rgba(2, 6, 23, 0.35);
+  --shadow-sm: 0 2px 6px rgba(2, 6, 23, 0.4), 0 0 0 1px rgba(129, 140, 248, 0.04);
+  --shadow-md: 0 8px 20px -4px rgba(2, 6, 23, 0.55), 0 0 16px -4px rgba(139, 92, 246, 0.12);
+  --shadow-lg: 0 18px 36px -8px rgba(2, 6, 23, 0.72), 0 0 24px -6px rgba(99, 102, 241, 0.16);
+  --shadow-focus: 0 0 0 3px rgba(129, 140, 248, 0.35);
+
+  --skeleton-base: #1C2940;
+  --skeleton-highlight: #263652;
+  --unread-tint: rgba(99, 102, 241, 0.12);
+  --pinned-tint: linear-gradient(180deg, #192439 0%, #151E30 100%);
+}
+
+/* Optional High Contrast & Reduced Motion User Preference Classes */
+.a11y-large-text {
+  font-size: 16px;
+}
+
+.a11y-high-contrast {
+  --color-border: #94A3B8;
+  --color-text-secondary: #334155;
+}
+
+[data-theme="dark"].a11y-high-contrast {
+  --color-border: #475569;
+  --color-text-secondary: #CBD5E1;
+}

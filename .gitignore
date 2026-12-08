@@ -1,0 +1,19 @@
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.tmp
+*.log
+
+# Environment & Secrets (future backend integration safeguard)
+.env
+.env.*
+!.env.example
+
+# Dependency / Cache Folders (not used in Vanilla ES6 frontend)
+node_modules/
+npm-debug.log*
+.cache/

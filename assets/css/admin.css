@@ -1,0 +1,45 @@
+/* ==========================================================================
+   ADMIN COMMAND CENTRE (PHASE 05)
+   Supports Campus Daylight (Light) and Campus Midnight (Dark)
+   ========================================================================== */
+
+.dc-admin-hero {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-primary);
+  border-radius: var(--radius-card);
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  box-shadow: var(--shadow-xs);
+}
+
+.dc-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-subtle);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  transition: border-color var(--duration-fast), background-color var(--duration-fast);
+}
+
+.dc-action-row:hover {
+  border-color: var(--color-primary-indigo);
+  background: var(--color-soft-lavender-50);
+}
+
+@media (max-width: 767.98px) {
+  .dc-admin-hero {
+    padding: var(--space-4);
+  }
+}

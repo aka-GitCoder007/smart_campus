@@ -1,0 +1,285 @@
+/* ==========================================================================
+   STUDENT PORTAL — DIGITAL CAMPUS BENTO GRID UI (PHASE 03)
+   ========================================================================== */
+
+/* Staggered Dashboard Card Entrance (subtle, 150ms–300ms) */
+.dc-stagger-1 { animation: dc-page-enter 220ms var(--ease-standard) 0ms both; }
+.dc-stagger-2 { animation: dc-page-enter 220ms var(--ease-standard) 40ms both; }
+.dc-stagger-3 { animation: dc-page-enter 220ms var(--ease-standard) 80ms both; }
+.dc-stagger-4 { animation: dc-page-enter 220ms var(--ease-standard) 120ms both; }
+
+/* Personalized Student Hero Banner */
+.dc-student-hero {
+  background: var(--gradient-brand);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+  color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  box-shadow: var(--shadow-md);
+}
+
+.dc-student-hero-shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.dc-student-hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.dc-student-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+}
+
+.dc-student-hero-meta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 23, 42, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  color: var(--color-soft-lavender);
+  margin-bottom: var(--space-3);
+}
+
+.dc-student-hero-svg {
+  position: relative;
+  z-index: 2;
+  width: 210px;
+  flex-shrink: 0;
+}
+
+/* Lavender Support Banner */
+.dc-support-banner {
+  background: var(--gradient-brand-soft);
+  border: 1px solid var(--color-soft-lavender);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+/* Quick Action Tiles */
+.dc-quick-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+}
+
+.dc-quick-action-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background: var(--color-main-bg);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: var(--fs-body);
+  min-width: 0;
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+
+.dc-quick-action-btn:hover {
+  background: var(--color-soft-lavender-50);
+  border-color: var(--color-soft-lavender);
+  color: var(--color-primary-text-accessible);
+  transform: translateY(-1px);
+}
+
+.dc-quick-action-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary-text-accessible);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Profile Header Cover */
+.dc-profile-cover {
+  height: 112px;
+  background: var(--gradient-brand);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.dc-profile-header-body {
+  padding: 0 var(--space-6) var(--space-5);
+  margin-top: -40px;
+  position: relative;
+  z-index: 2;
+}
+
+.dc-profile-identity-meta {
+  padding-top: 46px;
+}
+
+.dc-profile-avatar-xl {
+  width: 84px;
+  height: 84px;
+  border-radius: 22px;
+  border: 4px solid var(--color-card-bg);
+  background: var(--color-deep-slate);
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Subject Accent Cards */
+.dc-subject-card {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dc-subject-accent-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-brand);
+}
+
+.dc-subject-accent-bar.variant-1 { background: linear-gradient(90deg, #4F46E5, #6366F1); }
+.dc-subject-accent-bar.variant-2 { background: linear-gradient(90deg, #6366F1, #8B5CF6); }
+.dc-subject-accent-bar.variant-3 { background: linear-gradient(90deg, #7C3AED, #6366F1); }
+.dc-subject-accent-bar.variant-4 { background: linear-gradient(90deg, #312E81, #4F46E5); }
+
+/* Desktop Weekly Timetable Grid */
+.dc-timetable-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.dc-timetable-col {
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-main-bg);
+  padding: var(--space-3);
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.dc-timetable-col.is-today {
+  background: var(--unread-tint);
+  border-color: var(--color-primary-indigo);
+}
+
+.dc-timetable-slot {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: var(--shadow-xs);
+}
+
+/* Pinned Notice Highlight */
+.dc-announcement-card {
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
+  cursor: pointer;
+}
+
+.dc-announcement-card.is-pinned {
+  border-color: var(--color-primary-indigo);
+  background: var(--pinned-tint);
+}
+
+.dc-announcement-card.is-unread {
+  border-left: 4px solid var(--color-primary-indigo);
+}
+
+/* Support Reply Bubbles */
+.dc-reply-item {
+  padding: var(--space-3) var(--space-4);
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background: var(--color-main-bg);
+}
+
+.dc-reply-item.is-admin {
+  background: var(--unread-tint);
+  border-color: var(--color-soft-lavender);
+}
+
+/* Clickable Stat Cards */
+.dc-stat-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  min-width: 0;
+}
+
+.dc-stat-link > .dc-card {
+  width: 100%;
+  height: 100%;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1199.98px) {
+  .dc-timetable-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .dc-student-hero {
+    padding: var(--space-5);
+  }
+
+  .dc-student-hero-svg {
+    display: none;
+  }
+
+  .dc-profile-header-body {
+    padding: 0 var(--space-4) var(--space-5);
+  }
+
+  .dc-profile-identity-meta {
+    padding-top: var(--space-2);
+  }
+
+  .dc-quick-actions-grid {
+    grid-template-columns: 1fr;
+  }
+}

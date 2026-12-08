@@ -1,0 +1,532 @@
+/* ==========================================================================
+   AUTHENTICATION PAGES — DIGITAL CAMPUS (PHASE 02)
+   Split-screen Login & Registration + Minimal Recovery Screen
+   Uses existing design tokens from tokens.css
+   ========================================================================== */
+
+@keyframes dc-gradient-drift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes dc-geo-float-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(3deg);
+  }
+}
+
+@keyframes dc-geo-float-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(8px, -8px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes dc-check-draw {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Split-Screen Auth Shell */
+.dc-auth-split {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  background-color: var(--color-card-bg);
+}
+
+/* Left Visual Hero (~55% on Desktop) */
+.dc-auth-visual {
+  flex: 0 0 55%;
+  width: 55%;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: var(--space-10) var(--space-12);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #1E1B4B 0%, var(--color-primary-btn) 48%, var(--color-accent-violet) 100%);
+  background-size: 160% 160%;
+  animation: dc-gradient-drift 18s ease-in-out infinite;
+  overflow: hidden;
+}
+
+/* Subtle architectural grid overlay */
+.dc-auth-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at 45% 45%, rgba(0, 0, 0, 0.9) 25%, transparent 80%);
+  pointer-events: none;
+}
+
+/* Soft ambient glow */
+.dc-auth-glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(224, 231, 255, 0.24) 0%, rgba(139, 92, 246, 0) 70%);
+  top: -80px;
+  right: -60px;
+  pointer-events: none;
+}
+
+.dc-auth-visual-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  gap: var(--space-6);
+}
+
+.dc-auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.dc-auth-brand-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+}
+
+.dc-auth-illustration-wrap {
+  position: relative;
+  max-width: 460px;
+  margin: var(--space-2) 0;
+}
+
+.dc-auth-geo-a {
+  animation: dc-geo-float-a 7s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.dc-auth-geo-b {
+  animation: dc-geo-float-b 9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.dc-auth-headline {
+  font-family: var(--font-heading);
+  font-size: var(--fs-display);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #FFFFFF;
+  margin-bottom: var(--space-3);
+}
+
+.dc-auth-lead {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-soft-lavender);
+  max-width: 460px;
+  margin-bottom: var(--space-5);
+}
+
+.dc-auth-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.dc-auth-feature-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 23, 42, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  font-size: var(--fs-caption);
+  font-weight: 500;
+}
+
+/* Right Authentication Form Section (~45% on Desktop) */
+.dc-auth-panel {
+  flex: 1;
+  min-width: 0;
+  background-color: var(--color-card-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-8) var(--space-8);
+}
+
+.dc-auth-panel.is-scrollable {
+  justify-content: flex-start;
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-10);
+}
+
+.dc-auth-form-container {
+  width: 100%;
+  max-width: 440px;
+}
+
+.dc-auth-form-container.is-wide {
+  max-width: 500px;
+}
+
+/* Discreet Demo Environment Badge */
+.dc-demo-env-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-soft-lavender-50);
+  border: 1px solid var(--color-soft-lavender);
+  color: var(--color-primary-text-accessible);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+}
+
+/* Segmented Role Selector */
+.dc-role-selector {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  background: var(--color-main-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  margin-bottom: var(--space-5);
+}
+
+.dc-role-option {
+  position: relative;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+              color var(--duration-fast) var(--ease-standard),
+              border-color var(--duration-fast) var(--ease-standard),
+              box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.dc-role-option:hover {
+  color: var(--color-text-primary);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.dc-role-option.is-active {
+  background: var(--color-card-bg);
+  color: var(--color-primary-text-accessible);
+  border-color: var(--color-soft-lavender);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Password Input With Toggle */
+.dc-password-wrap {
+  position: relative;
+}
+
+.dc-password-wrap .form-control {
+  padding-right: 44px;
+}
+
+.dc-password-toggle {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--duration-fast), color var(--duration-fast);
+}
+
+.dc-password-toggle:hover {
+  background-color: var(--color-soft-lavender-50);
+  color: var(--color-primary-text-accessible);
+}
+
+/* Alert Banner Inside Auth Form */
+.dc-auth-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-input);
+  font-size: var(--fs-body);
+  margin-bottom: var(--space-4);
+  border: 1px solid transparent;
+}
+
+.dc-auth-alert.tone-error {
+  background: var(--color-error-bg);
+  border-color: rgba(220, 38, 38, 0.28);
+  color: var(--color-error-dark);
+}
+
+.dc-auth-alert.tone-warning {
+  background: var(--color-warning-bg);
+  border-color: rgba(217, 119, 6, 0.3);
+  color: var(--color-warning-dark);
+}
+
+.dc-auth-alert.tone-info {
+  background: var(--color-soft-lavender-50);
+  border-color: var(--color-soft-lavender);
+  color: var(--color-primary-text-accessible);
+}
+
+/* Compact Demo Access Box */
+.dc-demo-box {
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  border-radius: 12px;
+  background: var(--color-main-bg);
+  border: 1px solid var(--color-border);
+}
+
+.dc-demo-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.dc-demo-chip {
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: var(--color-card-bg);
+  color: var(--color-text-primary);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+
+.dc-demo-chip:hover {
+  border-color: var(--color-primary-indigo);
+  background: var(--color-soft-lavender-50);
+  color: var(--color-primary-text-accessible);
+}
+
+/* Button Press Feedback & Inline Spinner */
+.dc-btn-submit:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.dc-inline-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: dc-spin 0.7s linear infinite;
+}
+
+/* Registration Form Grouping */
+.dc-form-group-box {
+  padding: var(--space-4);
+  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-subtle);
+  margin-bottom: var(--space-4);
+}
+
+.dc-form-group-title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-primary-text-accessible);
+  margin-bottom: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Password Strength Meter */
+.dc-strength-bar {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border);
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.dc-strength-fill {
+  height: 100%;
+  width: 0%;
+  transition: width var(--duration-base) var(--ease-standard), background-color var(--duration-base);
+}
+
+/* Animated Success Checkmark */
+.dc-success-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-4);
+}
+
+.dc-success-check-path {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: dc-check-draw 300ms var(--ease-standard) 80ms forwards;
+}
+
+/* Minimal Forgot Password Screen */
+.dc-recovery-shell {
+  min-height: 100vh;
+  width: 100%;
+  background: var(--color-main-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6) var(--space-4);
+}
+
+.dc-recovery-card {
+  width: 100%;
+  max-width: 450px;
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-8);
+}
+
+/* ---------- RESPONSIVE BREAKPOINTS ---------- */
+@media (max-width: 1023.98px) {
+  .dc-auth-visual {
+    flex: 0 0 44%;
+    width: 44%;
+    padding: var(--space-8) var(--space-6);
+  }
+
+  .dc-auth-illustration-wrap svg {
+    max-height: 180px;
+  }
+
+  .dc-auth-panel {
+    padding: var(--space-6);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .dc-auth-split {
+    flex-direction: column;
+  }
+
+  .dc-auth-visual {
+    position: relative;
+    flex: none;
+    width: 100%;
+    height: auto;
+    padding: var(--space-5) var(--space-4);
+  }
+
+  /* Hide nonessential decorative elements on mobile */
+  .dc-auth-illustration-wrap,
+  .dc-auth-glow,
+  .dc-auth-features {
+    display: none;
+  }
+
+  .dc-auth-headline {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-1);
+  }
+
+  .dc-auth-lead {
+    font-size: var(--fs-body);
+    margin-bottom: 0;
+  }
+
+  .dc-auth-panel {
+    padding: var(--space-5) var(--space-4) var(--space-8);
+    justify-content: flex-start;
+  }
+
+  .dc-demo-btn-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dc-recovery-card {
+    padding: var(--space-6) var(--space-5);
+  }
+}
+
+@media (max-width: 400px) {
+  .dc-role-option {
+    font-size: 0.75rem;
+    padding: 8px 4px;
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-auth-visual,
+  .dc-auth-geo-a,
+  .dc-auth-geo-b,
+  .dc-success-check-path {
+    animation: none !important;
+  }
+  .dc-success-check-path {
+    stroke-dashoffset: 0;
+  }
+}
