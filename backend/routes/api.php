@@ -10,6 +10,7 @@ use SmartCampus\Controllers\AssessmentController;
 use SmartCampus\Controllers\AttendanceController;
 use SmartCampus\Controllers\AuthController;
 use SmartCampus\Controllers\CampusController;
+use SmartCampus\Controllers\ChatbotController;
 use SmartCampus\Controllers\DashboardController;
 use SmartCampus\Controllers\FacultyController;
 use SmartCampus\Controllers\PublicController;
@@ -221,5 +222,9 @@ return static function (Router $router): void {
     $router->get('/api/faculty/students/{studentId}', [$dashCtrl, 'facultyStudentDetails'], $facultyRead);
     $router->get('/api/student/subjects', [$dashCtrl, 'studentSubjects'], $studentRead);
     $router->get('/api/student/timetable', [$dashCtrl, 'studentTimetable'], $studentRead);
+
+    // PHASE 9.2 — Hybrid AI Chatbot
+    $chatbotCtrl = new ChatbotController();
+    $router->post('/api/chatbot/ask', [$chatbotCtrl, 'ask']);
 };
 

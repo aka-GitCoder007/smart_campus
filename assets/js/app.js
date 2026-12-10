@@ -17,6 +17,7 @@ import { renderShell } from './components/Shell.js';
 import { destroyAllCharts } from './components/ChartWrapper.js';
 import { openConfirmDialog, openModal } from './components/Modal.js';
 import { toast } from './components/Toast.js';
+import { syncChatbot } from './components/ChatbotWidget.js';
 import {
   renderLoginView,
   renderRegisterView,
@@ -248,6 +249,7 @@ async function renderCurrentView() {
   const userRes = await authService.getCurrentUser();
   const user = userRes.ok ? userRes.data : null;
   appState.currentUser = user;
+  syncChatbot(user);
 
   const recoveryNotice = storageService.consumeRecoveryNotice();
   if (recoveryNotice) {
@@ -502,7 +504,7 @@ if (typeof window !== 'undefined') {
         if (stuTkt) stuTkt.textContent = String(ctx.badges.openTickets);
         const admTkt = document.querySelector('.dc-nav-item[href="#/admin/tickets"] .dc-nav-badge');
         if (admTkt) admTkt.textContent = String(ctx.badges.openTickets);
-      }).catch(() => {});
+      }).catch(() => { });
     }
   });
 }
