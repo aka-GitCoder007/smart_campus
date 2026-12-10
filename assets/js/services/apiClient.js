@@ -1,37 +1,21 @@
 /**
- * Replaceable Async API Client Wrapper
- *
- * FUTURE INTEGRATION POINT (PHP/MySQL Backend):
- * Replace `simulateRequest` internals with `fetch('/api/v1/...')` calls
- * using CSRF headers (`X-CSRF-Token`) and HTTP-only session cookies.
+ * Live PHP REST API Client Wrapper
+ * Uses native fetch() with credentials: 'include' and X-CSRF-Token protection.
  */
 
-const SIMULATED_LATENCY_MS = 120;
+const API_BASE = (typeof window !== 'undefined' && window.__SMART_CAMPUS_API_BASE__) || '/api';
+
+let csrfToken = null;
 const recentMutations = new Map();
 
-const ERROR_STATUS_MAP = {
-  INVALID_REQUEST: 400,
-  MISSING_FIELDS: 400,
-  INVALID_CREDENTIALS: 401,
-  UNAUTHENTICATED: 401,
-  UNAUTHORIZED: 403,
-  FORBIDDEN: 403,
-  ACCOUNT_RESTRICTED: 403,
-  ROLE_MISMATCH: 403,
-  NOT_FOUND: 404,
-  CONFLICT: 409,
-  DUPLICATE_EMAIL: 409,
-  DUPLICATE_ROLL: 409,
-  DUPLICATE_SUBMISSION: 409,
-  VALIDATION_ERROR: 422,
-  INVALID_RELATIONSHIP: 422,
-  SIMULATED_ERROR: 500,
-  SERVICE_ERROR: 500
-};
+export function setCsrfToken(token) {
+  csrfToken = token || null;
+}
 
-/**
- * Prevents rapid duplicate submissions (e.g. accidental double-clicks within `windowMs`).
- */
+export function clearCsrfToken() {
+  csrfToken = null;
+}
+
 export function guardDuplicateSubmission(signature, windowMs = 1500) {
   const now = Date.now();
   const last = recentMutations.get(signature);
@@ -50,32 +34,94 @@ export function guardDuplicateSubmission(signature, windowMs = 1500) {
   }
 }
 
-export async function simulateRequest(handler, { delayMs = SIMULATED_LATENCY_MS, forceError = null } = {}) {
-  await new Promise((resolve) => setTimeout(resolve, delayMs));
+async function ensureCsrfToken() {
+  if (csrfToken) return csrfToken;
+  const res = await fetch(`${API_BASE}/auth/csrf`, {
+    method: 'GET',
+    credentials: 'include',
+    headers: { Accept: 'application/json' }
+  });
+  const json = await res.json().catch(() => null);
+  if (json?.ok && json?.data?.csrfToken) {
+    csrfToken = json.data.csrfToken;
+  }
+  return csrfToken;
+}
 
-  if (forceError) {
-    const err = new Error(forceError);
-    err.code = 'SIMULATED_ERROR';
-    err.httpStatus = 500;
-    throw err;
+/**
+ * Standardized fetch wrapper preserving the { ok, status, data, error, code, fields } envelope.
+ */
+export async function apiFetch(path, { method = 'GET', body = null, query = null, skipCsrf = false } = {}) {
+  const upperMethod = String(method).toUpperCase();
+  const isMutation = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(upperMethod);
+
+  let url = `${API_BASE}${path.startsWith('/') ? path : `/${path}`}`;
+  if (query && typeof query === 'object') {
+    const params = new URLSearchParams();
+    for (const [k, v] of Object.entries(query)) {
+      if (v !== null && v !== undefined && v !== '' && v !== 'ALL' && v !== 'All') {
+        params.set(k, String(v));
+      }
+    }
+    const qs = params.toString();
+    if (qs) url += `?${qs}`;
   }
 
+  if (isMutation && !skipCsrf) {
+    await ensureCsrfToken();
+  }
+
+  const buildHeaders = () => {
+    const h = { Accept: 'application/json' };
+    if (body !== null) h['Content-Type'] = 'application/json';
+    if (isMutation && !skipCsrf && csrfToken) h['X-CSRF-Token'] = csrfToken;
+    return h;
+  };
+
   try {
-    const data = handler();
-    return {
-      ok: true,
-      status: 200,
-      data,
-      timestamp: new Date().toISOString()
-    };
-  } catch (error) {
-    const code = error.code || 'SERVICE_ERROR';
-    const status = error.httpStatus || ERROR_STATUS_MAP[code] || 422;
+    let response = await fetch(url, {
+      method: upperMethod,
+      credentials: 'include',
+      headers: buildHeaders(),
+      body: body !== null ? JSON.stringify(body) : undefined
+    });
+
+    let payload = await response.json().catch(() => null);
+
+    // Retry once if CSRF token expired or rotated on server
+    if (
+      isMutation &&
+      !skipCsrf &&
+      response.status === 403 &&
+      (payload?.code === 'CSRF_MISSING' || payload?.code === 'CSRF_INVALID')
+    ) {
+      csrfToken = null;
+      await ensureCsrfToken();
+      response = await fetch(url, {
+        method: upperMethod,
+        credentials: 'include',
+        headers: buildHeaders(),
+        body: body !== null ? JSON.stringify(body) : undefined
+      });
+      payload = await response.json().catch(() => null);
+    }
+
+    if (!payload || typeof payload !== 'object') {
+      return {
+        ok: false,
+        status: response.status || 500,
+        error: 'Invalid server response format.',
+        code: 'SERVICE_ERROR'
+      };
+    }
+
+    return payload;
+  } catch {
     return {
       ok: false,
-      status,
-      error: error.message || 'An unexpected service error occurred.',
-      code
+      status: 0,
+      error: 'Unable to reach the Smart Campus server. Verify Apache is running.',
+      code: 'NETWORK_ERROR'
     };
   }
 }

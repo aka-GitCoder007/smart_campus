@@ -2,6 +2,7 @@ import { ROUTES } from '../../config/navigation.js';
 import { escapeHtml, renderIcon, refreshIcons } from '../../utils/dom.js';
 import { validators, validateFields } from '../../utils/validators.js';
 import { settingsService } from '../../services/settingsService.js';
+import { authService } from '../../services/authService.js';
 import { BentoCard } from '../../components/Cards.js';
 import { applyFormErrors } from '../../components/FormControls.js';
 import { openConfirmDialog } from '../../components/Modal.js';
@@ -200,7 +201,7 @@ export async function renderStudentSettingsView({ user }) {
     });
 
     const pwdForm = main.querySelector('#settings-password-form');
-    pwdForm?.addEventListener('submit', (e) => {
+    pwdForm?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const values = Object.fromEntries(new FormData(pwdForm).entries());
       const validation = validateFields(values, {
@@ -214,8 +215,16 @@ export async function renderStudentSettingsView({ user }) {
       applyFormErrors(pwdForm, validation.errors);
       if (!validation.isValid) return;
 
+      const res = await authService.changePassword({
+        currentPassword: values.currentPassword,
+        newPassword: values.newPassword
+      });
+      if (!res.ok) {
+        toast.error('Password Update Failed', res.error || 'Unable to change password.');
+        return;
+      }
       pwdForm.reset();
-      toast.info('Password Change Simulated', 'Validation succeeded. No password was saved; real password updates belong to the PHP backend.');
+      toast.success('Password Updated', 'Your account password has been updated.');
     });
   }
 

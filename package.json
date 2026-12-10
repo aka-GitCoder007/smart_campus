@@ -1,0 +1,10 @@
+{
+  "name": "smart-campus-sms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smart Campus Management and Student Support System",
+  "scripts": {
+    "dev": "C:\\xampp\\php\\php.exe -S localhost:8080 backend/dev-router.php"
+  }
+}
+

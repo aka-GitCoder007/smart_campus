@@ -106,7 +106,7 @@ export async function renderLoginView({ onLoginSuccess, onNavigate }) {
   if (!appRoot) return;
 
   const [configRes, accountsRes] = await Promise.all([
-    settingsService.getSystemConfig(),
+    settingsService.getSystemConfig({ public: true }),
     authService.getDemoAccounts()
   ]);
 
@@ -409,9 +409,9 @@ export async function renderRegisterView({ onNavigate }) {
   if (!appRoot) return;
 
   const [configRes, deptRes, courseRes] = await Promise.all([
-    settingsService.getSystemConfig(),
-    departmentService.getAll(),
-    academicService.getCourses()
+    settingsService.getSystemConfig({ public: true }),
+    departmentService.getAll({ public: true }),
+    academicService.getCourses({ public: true })
   ]);
 
   const systemConfig = configRes.ok ? configRes.data : { allowStudentSelfRegistration: true };
@@ -656,7 +656,8 @@ export async function renderRegisterView({ onNavigate }) {
       rollNumber: values.rollNumber,
       departmentId: values.departmentId,
       courseId: values.courseId,
-      semester: values.semester
+      semester: values.semester,
+      password: values.password
     });
 
     if (!res.ok) {
