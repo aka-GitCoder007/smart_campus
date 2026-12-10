@@ -25,6 +25,12 @@ export const studentService = {
     return res;
   },
 
+  async uploadPhoto(file) {
+    const formData = new FormData();
+    formData.append('photo', file);
+    return apiFetch('/student/profile/photo', { method: 'POST', body: formData });
+  },
+
   async create(payload) {
     const res = await apiFetch('/admin/students', { method: 'POST', body: payload });
     if (res.ok) {

@@ -29,7 +29,7 @@ final class StudentService
                        s.department_id AS departmentId, d.name AS departmentName, d.code AS departmentCode,
                        s.course_id AS courseId, c.code AS courseCode, c.name AS courseName,
                        s.semester, s.section, s.date_of_birth AS dateOfBirth, s.phone, s.address,
-                       s.emergency_contact AS emergencyContact, s.status, s.enrolled_at AS enrolledAt
+                       s.emergency_contact AS emergencyContact, s.status, s.profile_photo AS profilePhoto, s.enrolled_at AS enrolledAt
                 FROM students s
                 INNER JOIN departments d ON d.id = s.department_id
                 INNER JOIN courses c ON c.id = s.course_id
@@ -91,7 +91,7 @@ final class StudentService
                     s.department_id AS departmentId, d.name AS departmentName,
                     s.course_id AS courseId, c.name AS courseName, c.code AS courseCode,
                     s.semester, s.section, s.date_of_birth AS dateOfBirth, s.phone, s.address,
-                    s.emergency_contact AS emergencyContact, s.status, s.enrolled_at AS enrolledAt
+                    s.emergency_contact AS emergencyContact, s.status, s.profile_photo AS profilePhoto, s.enrolled_at AS enrolledAt
              FROM students s
              INNER JOIN departments d ON d.id = s.department_id
              INNER JOIN courses c ON c.id = s.course_id
@@ -181,7 +181,7 @@ final class StudentService
                     s.department_id AS departmentId, d.name AS departmentName,
                     s.course_id AS courseId, c.code AS courseCode, c.name AS courseName,
                     s.semester, s.section, s.date_of_birth AS dateOfBirth, s.phone, s.address,
-                    s.emergency_contact AS emergencyContact, s.status, s.enrolled_at AS enrolledAt
+                    s.emergency_contact AS emergencyContact, s.status, s.profile_photo AS profilePhoto, s.enrolled_at AS enrolledAt
              FROM students s
              INNER JOIN departments d ON d.id = s.department_id
              INNER JOIN courses c ON c.id = s.course_id

@@ -56,7 +56,10 @@ export async function renderFacultyProfileView({ user, onProfileUpdated }) {
           <div class="dc-profile-cover" aria-hidden="true"></div>
           <div class="dc-profile-header-body">
             <div class="d-flex flex-wrap align-items-start gap-3">
-              <div class="dc-profile-avatar-xl">${escapeHtml(getInitials(faculty.name))}</div>
+              ${faculty.profilePhoto
+        ? `<img src="${escapeHtml(faculty.profilePhoto)}" alt="${escapeHtml(faculty.name)} profile photo" class="dc-profile-avatar-xl" />`
+        : `<div class="dc-profile-avatar-xl">${escapeHtml(getInitials(faculty.name))}</div>`
+      }
               <div class="dc-profile-identity-meta">
                 <div class="d-flex flex-wrap align-items-center gap-2">
                   <h2 class="text-section-title mb-0">${escapeHtml(faculty.name)}</h2>
@@ -66,6 +69,13 @@ export async function renderFacultyProfileView({ user, onProfileUpdated }) {
                   ${escapeHtml(faculty.facultyCode)} • ${escapeHtml(faculty.designation)} • ${escapeHtml(faculty.departmentName)}
                 </div>
               </div>
+                <div class="dc-profile-identity-meta">
+                  <label for="faculty-avatar-input" class="btn btn-sm btn-dc-secondary mb-0" style="cursor:pointer;">
+                    ${renderIcon('image', 14)}
+                    <span>Upload Photo</span>
+                  </label>
+                  <input type="file" id="faculty-avatar-input" accept="image/jpeg,image/png,image/webp" class="d-none" />
+                </div>
             </div>
           </div>
         </section>
@@ -114,12 +124,12 @@ export async function renderFacultyProfileView({ user, onProfileUpdated }) {
             </section>
 
             ${BentoCard({
-              title: 'Teaching Schedule Summary',
-              subtitle: 'Weekly assigned lecture slots',
-              spanClass: '',
-              bodyHtml: (faculty.schedule || []).length === 0
-                ? `<p class="text-caption mb-0">No timetable slots assigned.</p>`
-                : `
+        title: 'Teaching Schedule Summary',
+        subtitle: 'Weekly assigned lecture slots',
+        spanClass: '',
+        bodyHtml: (faculty.schedule || []).length === 0
+          ? `<p class="text-caption mb-0">No timetable slots assigned.</p>`
+          : `
                   <div class="d-flex flex-column gap-2">
                     ${faculty.schedule.map((s) => `
                       <div class="d-flex justify-content-between align-items-center p-2 rounded-3 border" style="border-color:var(--color-border);">
@@ -132,17 +142,17 @@ export async function renderFacultyProfileView({ user, onProfileUpdated }) {
                     `).join('')}
                   </div>
                 `
-            })}
+      })}
           </div>
         </form>
 
         <!-- Theme Appearance Preferences -->
         ${BentoCard({
-          title: 'Workspace Theme Appearance (Campus Eclipse)',
-          subtitle: 'Persists across portals, page refreshes, and logout',
-          spanClass: 'dc-span-12',
-          bodyHtml: `<div id="faculty-theme-selector-mount">${renderThemeModeSelectorHtml()}</div>`
-        })}
+        title: 'Workspace Theme Appearance (Campus Eclipse)',
+        subtitle: 'Persists across portals, page refreshes, and logout',
+        spanClass: 'dc-span-12',
+        bodyHtml: `<div id="faculty-theme-selector-mount">${renderThemeModeSelectorHtml()}</div>`
+      })}
       </div>
     `;
 
@@ -187,6 +197,19 @@ export async function renderFacultyProfileView({ user, onProfileUpdated }) {
     });
 
     const formEl = main.querySelector('#faculty-profile-form');
+    main.querySelector('#faculty-avatar-input')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const uploadRes = await facultyService.uploadPhoto(file);
+      if (!uploadRes.ok) {
+        toast.error('Upload Failed', uploadRes.error || 'Could not upload profile photo.');
+        e.target.value = '';
+        return;
+      }
+      faculty.profilePhoto = uploadRes.data?.profilePhoto || null;
+      toast.success('Profile Photo Updated', 'Your faculty profile photo has been saved.');
+      draw();
+    });
     formEl?.addEventListener('input', () => {
       if (isEditing) isDirty = true;
     });

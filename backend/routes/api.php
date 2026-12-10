@@ -95,12 +95,14 @@ return static function (Router $router): void {
     $studentWrite = [[AuthMiddleware::class, 'handle'], RoleMiddleware::require(['student']), [CsrfMiddleware::class, 'handle']];
     $router->get('/api/student/profile', [$studentCtrl, 'profile'], $studentRead);
     $router->patch('/api/student/profile', [$studentCtrl, 'updateProfile'], $studentWrite);
+    $router->post('/api/student/profile/photo', [$studentCtrl, 'uploadPhoto'], $studentWrite);
 
     $facultyCtrl = new FacultyController();
     $facultyRead = [[AuthMiddleware::class, 'handle'], RoleMiddleware::require(['faculty'])];
     $facultyWrite = [[AuthMiddleware::class, 'handle'], RoleMiddleware::require(['faculty']), [CsrfMiddleware::class, 'handle']];
     $router->get('/api/faculty/profile', [$facultyCtrl, 'profile'], $facultyRead);
     $router->patch('/api/faculty/profile', [$facultyCtrl, 'updateProfile'], $facultyWrite);
+    $router->post('/api/faculty/profile/photo', [$facultyCtrl, 'uploadPhoto'], $facultyWrite);
 
     $adminUsers = new AdminUserController();
     $router->get('/api/admin/classes', [$adminUsers, 'listClasses'], $adminRead);

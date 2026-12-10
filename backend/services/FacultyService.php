@@ -27,7 +27,7 @@ final class FacultyService
         $sql = "SELECT f.id, f.user_id AS userId, f.faculty_code AS facultyCode, f.name, f.email,
                        f.department_id AS departmentId, d.name AS departmentName, d.code AS departmentCode,
                        f.designation, f.phone, f.office_room AS officeRoom, f.office_hours AS officeHours,
-                       f.specialization, f.status,
+                       f.specialization, f.status, f.profile_photo AS profilePhoto,
                        (SELECT COUNT(*) FROM faculty_assignments fa WHERE fa.faculty_id = f.id) AS assignedCount
                 FROM faculty f
                 INNER JOIN departments d ON d.id = f.department_id
@@ -90,7 +90,7 @@ final class FacultyService
             "SELECT f.id, f.user_id AS userId, f.faculty_code AS facultyCode, f.name, f.email,
                     f.department_id AS departmentId, d.name AS departmentName, d.code AS departmentCode,
                     f.designation, f.phone, f.office_room AS officeRoom, f.office_hours AS officeHours,
-                    f.specialization, f.status
+                    f.specialization, f.status, f.profile_photo AS profilePhoto
              FROM faculty f
              INNER JOIN departments d ON d.id = f.department_id
              WHERE {$col} = :val

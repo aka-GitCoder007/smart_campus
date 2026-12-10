@@ -28,7 +28,7 @@ export async function renderStudentProfileView({ user, onProfileUpdated }) {
   let student = res.data;
   let isEditing = false;
   let isDirty = false;
-  let avatarPreviewUrl = null;
+  let avatarPreviewUrl = student.profilePhoto || null;
 
   function draw() {
     main.innerHTML = `
@@ -79,9 +79,9 @@ export async function renderStudentProfileView({ user, onProfileUpdated }) {
                 <div class="dc-profile-identity-meta">
                   <label for="profile-avatar-input" class="btn btn-sm btn-dc-secondary mb-0" style="cursor:pointer;">
                     ${renderIcon('image', 14)}
-                    <span>Preview Local Avatar</span>
+                    <span>Upload Photo</span>
                   </label>
-                  <input type="file" id="profile-avatar-input" accept="image/*" class="d-none" />
+                  <input type="file" id="profile-avatar-input" accept="image/jpeg,image/png,image/webp" class="d-none" />
                 </div>
               ` : ''}
             </div>
@@ -208,16 +208,19 @@ export async function renderStudentProfileView({ user, onProfileUpdated }) {
       if (isEditing) isDirty = true;
     });
 
-    main.querySelector('#profile-avatar-input')?.addEventListener('change', (e) => {
+    main.querySelector('#profile-avatar-input')?.addEventListener('change', async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        avatarPreviewUrl = reader.result;
-        toast.info('Local Preview Updated', 'Temporary local image preview applied (not uploaded to any server).');
-        draw();
-      };
-      reader.readAsDataURL(file);
+      const uploadRes = await studentService.uploadPhoto(file);
+      if (!uploadRes.ok) {
+        toast.error('Upload Failed', uploadRes.error || 'Could not upload profile photo.');
+        e.target.value = '';
+        return;
+      }
+      student.profilePhoto = uploadRes.data?.profilePhoto || null;
+      avatarPreviewUrl = student.profilePhoto;
+      toast.success('Profile Photo Updated', 'Your profile photo has been saved.');
+      draw();
     });
 
     formEl?.addEventListener('submit', async (e) => {

@@ -21,7 +21,8 @@ import { syncChatbot } from './components/ChatbotWidget.js';
 import {
   renderLoginView,
   renderRegisterView,
-  renderForgotPasswordView
+  renderForgotPasswordView,
+  renderResetPasswordView
 } from './views/AuthViews.js';
 import { renderStudentDashboardView } from './views/student/StudentDashboardView.js';
 import { renderStudentProfileView } from './views/student/StudentProfileView.js';
@@ -294,6 +295,14 @@ async function renderCurrentView() {
 
   if (activeRoute === ROUTES.AUTH_FORGOT) {
     renderForgotPasswordView({ onNavigate: (route) => navigateTo(route) });
+    return;
+  }
+
+  if (activeRoute === ROUTES.AUTH_RESET) {
+    renderResetPasswordView({
+      token: queryParams.token || '',
+      onNavigate: (route) => navigateTo(route)
+    });
     return;
   }
 

@@ -71,9 +71,11 @@ export async function apiFetch(path, { method = 'GET', body = null, query = null
     await ensureCsrfToken();
   }
 
+  const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
+
   const buildHeaders = () => {
     const h = { Accept: 'application/json' };
-    if (body !== null) h['Content-Type'] = 'application/json';
+    if (body !== null && !isFormData) h['Content-Type'] = 'application/json';
     if (isMutation && !skipCsrf && csrfToken) h['X-CSRF-Token'] = csrfToken;
     return h;
   };
@@ -83,7 +85,7 @@ export async function apiFetch(path, { method = 'GET', body = null, query = null
       method: upperMethod,
       credentials: 'include',
       headers: buildHeaders(),
-      body: body !== null ? JSON.stringify(body) : undefined
+      body: body !== null ? (isFormData ? body : JSON.stringify(body)) : undefined
     });
 
     let payload = await response.json().catch(() => null);
@@ -101,7 +103,7 @@ export async function apiFetch(path, { method = 'GET', body = null, query = null
         method: upperMethod,
         credentials: 'include',
         headers: buildHeaders(),
-        body: body !== null ? JSON.stringify(body) : undefined
+        body: body !== null ? (isFormData ? body : JSON.stringify(body)) : undefined
       });
       payload = await response.json().catch(() => null);
     }

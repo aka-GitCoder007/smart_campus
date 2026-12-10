@@ -800,14 +800,14 @@ export function renderForgotPasswordView({ onNavigate }) {
       cardEl.innerHTML = `
         <div class="text-center anim-page-enter" role="status">
           ${renderSuccessCheckSvg()}
-          <h1 class="text-section-title mb-2" style="font-size:1.375rem;">Recovery Request Simulated</h1>
+          <h1 class="text-section-title mb-2" style="font-size:1.375rem;">Check Your Email</h1>
           <p class="text-secondary-dc mb-3">
-            Your request for <strong>${escapeHtml(values.email)}</strong> has been recorded in this demo interface.
+            If an account matches <strong>${escapeHtml(values.email)}</strong>, a password reset link has been sent.
           </p>
           <div class="dc-auth-alert tone-info text-start mb-4">
             ${renderIcon('info', 18)}
             <div>
-              <strong>Frontend Demo Notice:</strong> No real recovery email was sent, no reset token was generated, and account existence is never disclosed. Real email recovery will be handled by the PHP backend.
+              The reset link is valid for <strong>30 minutes</strong> and can only be used once.
             </div>
           </div>
           <button type="button" class="btn btn-dc-primary w-100" id="forgot-return-btn">
@@ -821,5 +821,90 @@ export function renderForgotPasswordView({ onNavigate }) {
         onNavigate(ROUTES.AUTH_LOGIN);
       });
     }
+  });
+}
+
+export function renderResetPasswordView({ token = '', onNavigate }) {
+  const appRoot = document.getElementById('app');
+  if (!appRoot) return;
+
+  appRoot.innerHTML = `
+    <main id="main-content" class="dc-auth-layout dc-auth-centered">
+      <div class="dc-auth-card anim-page-enter" style="max-width:460px;">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <a href="#/${ROUTES.AUTH_LOGIN}" class="dc-inline-link">
+            ${renderIcon('arrow-left', 16)}
+            <span>Back to login</span>
+          </a>
+          ${renderEclipseToggle({ id: 'reset-eclipse-toggle' })}
+        </div>
+
+        <h1 class="text-section-title mb-2" style="font-size:1.5rem;">Set a new password</h1>
+        <p class="text-secondary-dc mb-4">Enter your new password below (minimum 8 characters).</p>
+
+        <div id="reset-alert-slot" role="alert" aria-live="polite"></div>
+
+        <form id="reset-form" novalidate>
+          ${FormField({
+            id: 'reset-password',
+            name: 'password',
+            type: 'password',
+            label: 'New password',
+            placeholder: 'Minimum 8 characters',
+            required: true
+          })}
+          ${FormField({
+            id: 'reset-confirm',
+            name: 'confirmPassword',
+            type: 'password',
+            label: 'Confirm new password',
+            placeholder: 'Re-enter new password',
+            required: true
+          })}
+          <button type="submit" id="reset-submit-btn" class="btn btn-dc-primary w-100 py-2 dc-btn-submit mt-2">
+            <span>Reset Password</span>
+          </button>
+        </form>
+      </div>
+    </main>
+  `;
+
+  refreshIcons(appRoot);
+  bindEclipseToggle(appRoot, 'reset-eclipse-toggle');
+
+  const formEl = appRoot.querySelector('#reset-form');
+  const alertSlot = appRoot.querySelector('#reset-alert-slot');
+  const submitBtn = appRoot.querySelector('#reset-submit-btn');
+
+  formEl?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const values = Object.fromEntries(new FormData(formEl).entries());
+    const validation = validateFields(values, {
+      password: [validators.required('New password'), validators.minLength(8, 'New password')],
+      confirmPassword: [validators.required('Confirm password')]
+    });
+    if (values.password !== values.confirmPassword) {
+      validation.errors.confirmPassword = 'Passwords do not match.';
+      validation.isValid = false;
+    }
+    applyFormErrors(formEl, validation.errors);
+    if (!validation.isValid) return;
+
+    if (!token) {
+      if (alertSlot) alertSlot.innerHTML = `<div class="dc-auth-alert tone-error mb-3">${escapeHtml('Missing or invalid reset token.')}</div>`;
+      return;
+    }
+
+    submitBtn.disabled = true;
+    const res = await authService.resetPassword(token, values.password);
+    submitBtn.disabled = false;
+
+    if (!res.ok) {
+      if (alertSlot) alertSlot.innerHTML = `<div class="dc-auth-alert tone-error mb-3">${escapeHtml(res.error || 'Reset failed.')}</div>`;
+      return;
+    }
+
+    toast.success('Password Reset', 'Your password has been updated. Please sign in.');
+    onNavigate(ROUTES.AUTH_LOGIN);
   });
 }

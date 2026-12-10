@@ -7,6 +7,7 @@ namespace SmartCampus\Controllers;
 use SmartCampus\Core\Request;
 use SmartCampus\Middleware\AuthMiddleware;
 use SmartCampus\Services\FacultyService;
+use SmartCampus\Services\ProfilePhotoService;
 
 /**
  * Faculty Portal Profile Controller
@@ -30,6 +31,13 @@ final class FacultyController
     {
         $user = AuthMiddleware::currentUser();
         return ['status' => 200, 'message' => 'Profile updated.', 'data' => $this->service->updateOwnProfile((string) $user['id'], $request->getBody())];
+    }
+
+    public function uploadPhoto(Request $request): array
+    {
+        $user = AuthMiddleware::currentUser();
+        $data = (new ProfilePhotoService())->uploadForUser((string) $user['id'], 'faculty', $_FILES['photo'] ?? []);
+        return ['status' => 200, 'message' => 'Profile photo updated.', 'data' => $data];
     }
 }
 

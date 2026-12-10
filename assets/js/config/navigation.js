@@ -10,6 +10,7 @@ export const ROUTES = Object.freeze({
   AUTH_LOGIN: 'auth/login',
   AUTH_REGISTER: 'auth/register',
   AUTH_FORGOT: 'auth/forgot-password',
+  AUTH_RESET: 'auth/reset-password',
 
   // Phase 03: Student Portal (8 screens)
   STUDENT_DASHBOARD: 'student/dashboard',
